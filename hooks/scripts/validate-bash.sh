@@ -139,7 +139,11 @@ if printf '%s' "$rm_command" | grep -qP '(?<!git\s)(?<![\w-])rm\s'; then
       /|/home|"$HOME"|/etc|/usr|/var|/root|/boot|/bin|/sbin|/lib|/lib64|/proc|/sys|/dev)
         deny "rm targeting $abs_target would wreck the system or the home directory. Not allowed."
         ;;
-      /opt|/srv|/mnt|/media|/nix|/run|/tmp|"$HOME"/.config|"$HOME"/.local|"$HOME"/.local/share|/etc/*|/usr/*|/boot/*|/bin/*|/sbin/*|/lib/*|/lib64/*|/root/*|/var/lib/*)
+      /tmp)
+        # Test runs leave /tmp/name.XXXX behind; only emptying all of /tmp asks.
+        (( some_files )) || ask "rm of all of /tmp breaks running programs that keep sockets and files there."
+        ;;
+      /opt|/srv|/mnt|/media|/nix|/run|"$HOME"/.config|"$HOME"/.local|"$HOME"/.local/share|/etc/*|/usr/*|/boot/*|/bin/*|/sbin/*|/lib/*|/lib64/*|/root/*|/var/lib/*)
         ask "rm of $abs_target may break the system or every app's config."
         ;;
       "$HOME"/.aws|"$HOME"/.kube)
