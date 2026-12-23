@@ -34,7 +34,8 @@ class PublicRepoTests(unittest.TestCase):
     def test_no_private_strings(self):
         files = [f for d in (VOICE, LAYERS) for f in d.rglob("*")
                  if f.is_file() and "__pycache__" not in f.parts]
-        files += [WRITING / "SKILL.md", ROOT / "hooks" / "scripts" / "inject-voice.sh"]
+        files += [WRITING / "SKILL.md", ROOT / "hooks" / "scripts" / "inject-voice.sh",
+                  ROOT / "hooks" / "guide.md"]
         for f in files:
             text = f.read_text(encoding="utf-8").lower()
             with self.subTest(file=str(f.relative_to(ROOT))):

@@ -3,9 +3,10 @@ set -eo pipefail
 trap 'exit 0' ERR
 
 # Devline SessionStart/SubagentStart hook: inject the always-on conduct and
-# voice rules, and the user's personal voice layer if one exists.
+# voice rules, the guide to what the security hooks block, and the user's
+# personal voice layer if one exists.
 #
-# Usage: inject-voice.sh conduct|voice|personal
+# Usage: inject-voice.sh conduct|voice|hooks|personal
 #
 # Each mode is a separate hook output. Claude Code turns additionalContext
 # over about 10,000 characters into a short preview plus a file, and parallel
@@ -48,6 +49,9 @@ case "${1:-}" in
 
 $(cat "$core/code-comments.md")"
     ;;
+  hooks)
+    context=$(cat "$root/hooks/guide.md")
+    ;;
   personal)
     dir=$(personal_dir)
     [[ -d "$dir" ]] || exit 0
@@ -76,7 +80,7 @@ $body"
     fi
     ;;
   *)
-    echo "usage: inject-voice.sh conduct|voice|personal" >&2
+    echo "usage: inject-voice.sh conduct|voice|hooks|personal" >&2
     exit 0
     ;;
 esac

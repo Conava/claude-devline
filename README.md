@@ -349,9 +349,12 @@ claude-devline/
 |
 +-- hooks/                   # Security rules, compaction, agent logging
     |-- hooks.json
+    |-- guide.md               # What the security rules block, injected into every agent
     +-- scripts/
         |-- validate-bash.sh       # ~19 bash command security rules
         |-- validate-write.sh      # Credential and secret detection
+        |-- patterns.sh            # Patterns shared by the two validators
+        |-- inject-voice.sh        # Injects conduct, voice and the hook guide
         |-- pre-compact.sh         # Steers the compaction summary
         |-- restore-state.sh       # Re-injects pipeline state after compaction
         +-- subagent-stop.sh       # Agent completion logging
@@ -465,6 +468,8 @@ The plugin ships PreToolUse hooks that validate every Bash command, file write, 
 <summary><strong>What's blocked (~28 rules)</strong></summary>
 
 The hooks stop catastrophic actions and secret exposure, and ask before risky or outward-facing ones -- not workflow policy. (Protected-branch pushes, commit-message format, tags/releases, and squash-merge enforcement were removed on the scrub branch.)
+
+Every session and subagent gets [`hooks/guide.md`](hooks/guide.md) at start, so agents avoid blocked patterns instead of running into them. A change to the rules should update it too.
 
 Three tiers. **Deny** is for what is catastrophic or exposes secrets. **Ask** is for what may be fine but may not be, or acts in your name; you confirm it even in bypass mode. Everything else is **allowed**. An ask never masks a deny later in the same command.
 

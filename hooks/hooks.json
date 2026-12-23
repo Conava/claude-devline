@@ -1,5 +1,5 @@
 {
-  "description": "Devline hooks: security checks for unattended runs, pipeline state across compaction, and the always-on conduct and voice rules.",
+  "description": "Devline hooks: security checks for unattended runs, pipeline state across compaction, the always-on conduct and voice rules, and a guide to what the security checks block.",
   "hooks": {
     "PreToolUse": [
       {
@@ -49,6 +49,11 @@
           },
           {
             "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/inject-voice.sh hooks",
+            "timeout": 5
+          },
+          {
+            "type": "command",
             "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/inject-voice.sh personal",
             "timeout": 5
           }
@@ -87,6 +92,11 @@
           {
             "type": "command",
             "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/inject-voice.sh voice",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_PLUGIN_ROOT}/hooks/scripts/inject-voice.sh hooks",
             "timeout": 5
           },
           {
