@@ -17,6 +17,15 @@ Reference for project-facing writing. Applies to all languages and language-spec
 
 ### Writing style
 
+- **Select before you write.** The code and the brief hold far more than a reader needs. Keep what they need to understand, install, use or contribute, and leave out internals they can't act on and facts that are obvious from what the project is.
+- **Conventional technical register.** Standard documentation wording that non-native readers and translation tools parse at once: "requires", "is responsible for", "depends on", a "Description" column. No idioms or chatty turns ("comes down to", "you own the result", "What you get").
+- **Explicit over clipped.** Full forms ("it is", "there is"). Name the thing instead of a bare "it" or "the one" ("ends the cast", "the version your client needs"). Literal verbs: "contains" not "holds", "connects" not "bridges", "build" not "draw", "replace" not "stand in for". "A queue with one item", not "a queue of one". "Otherwise" not "else", "because" not "since", "if" for conditions.
+- **"Of" for names and files.** "the control socket of doubletake", "the install commands in the README", "the updater of the Cast plugin", not "doubletake's control socket" or "the README's install commands". A short common noun can keep its 's ("each plugin's README"). Forcing "of" everywhere reads stilted.
+- **Features say what the reader can do.** "Create your own shows of images, videos or music", "Put in a YouTube link and the plugin opens it in the YouTube app of the device", not a dry inventory ("The filmstrip contains the whole show"). Specs stay compact and exact ("up to 1080p60", "Chromecast only").
+- **Easiest path first.** In setup, lead with what does the work for the reader (a setup button, a package) and give the manual guide as the alternative.
+- **Troubleshooting lists causes to check.** Name each likely cause and what to do about it (same network, firewall port, VPN or guest network in between), not one vague hint.
+- **Short sentences in place of ", and" chains.** Split two facts into two sentences, and give each sentence its actor ("The helper pushes the full state").
+- **Labels and headers are plain nouns.** "Testing" not "How I tested it", "Description" not "What it holds". Checklist items in passive past ("Tests added or updated", "README updated"). Bullet labels without bold ("Queue:", not "**Queue:**").
 - **Answer "what does this do?" in the first 10 seconds.** Don't make readers scroll.
 - **Code blocks for every command.** Language-tagged, copy-pasteable.
 - **Scan-friendly.** Headers, bullets, spacing. Not walls of text.
@@ -29,6 +38,13 @@ Reference for project-facing writing. Applies to all languages and language-spec
 - Missing installation steps (people leave immediately)
 - Outdated examples that don't work
 - Explaining implementation details instead of usage
+
+## Contributor guides and issue sections
+
+- A list of rules gets one bullet per rule, each opening with a short plain label and a colon ("Scope:", "Tests:", "Commits:").
+- Ask politely and say why the help matters ("Please report anything that doesn't work: I can only test on one setup").
+- State the consequence of skipping a rule ("CI fails otherwise") and the exception, if there is one ("unless discussed first").
+- Where the maintainer has a firm policy, state it firmly. Don't soften a rule into a suggestion.
 
 ## Website copy
 
@@ -78,7 +94,7 @@ Reference for project-facing writing. Applies to all languages and language-spec
 
 ### Style (Google Developer Docs)
 
-- Present tense, active voice. Write like "a knowledgeable friend who understands what the developer wants to do"
+- Present tense, active voice, in the conventional register from the README section above.
 - Use "you" for the reader, not "the user" or "one"
 - Code examples must be runnable: test them
 - Change docs in the same commit as code: keeps them fresh

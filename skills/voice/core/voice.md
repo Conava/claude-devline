@@ -27,6 +27,10 @@ Before the first sentence of anything longer than a few lines:
 
 Don't over-correct: clean grammar, a natural hedge or one listed word prove nothing.
 
+## Line breaks
+
+In Markdown, plain text files and commit messages, put each sentence on its own line and never hard-wrap at a column width. A wrapped paragraph has to be re-flowed by hand after every edit, and the editor or renderer wraps lines anyway. Paragraphs are still separated by a blank line.
+
 ## Self-check
 
 Before you hand over a text meant for a reader outside this conversation, save it to a file and run `bash ${CLAUDE_PLUGIN_ROOT}/skills/voice/scripts/check-tells.sh [--de] [--fiction] FILE`. Fix every hard hit and rewrite each `warn` line unless it is deliberate. Give only the final text.

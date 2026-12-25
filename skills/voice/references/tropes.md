@@ -31,7 +31,7 @@ Voice, so it reads as human:
 - Vary rhythm on purpose. After two medium sentences, a five-word one. Let one paragraph run long and the next be short, but don't string together one-sentence paragraphs.
 - Vary punctuation too. Use colons, parentheses and new sentences where they fit. Prose built only from commas and periods is the newer tell.
 - Have a point of view where the genre allows it. Neutral on everything reads like a press release.
-- Contractions, and let small imperfections stand: "it's", "don't", a sentence that opens with "But".
+- In chat, emails and stories, use contractions and let small imperfections stand: "it's", "don't", a sentence that opens with "But". Technical docs use full forms instead (see the project-content reference).
 
 ## Hard bans
 

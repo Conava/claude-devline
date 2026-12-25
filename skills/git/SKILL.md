@@ -17,7 +17,7 @@ The devline config files override any value here; lookup and precedence: `${CLAU
 - **Protected branches** (`protected_branches`): main, master, develop, release, production, staging.
 - **Branch names**: `branch_format` `{kind}/{title}`; `branch_kinds` feat, fix, refactor, docs, chore, test, ci.
 - **Granularity**: one commit per logical change.
-- **Subject**: at most 72 characters. Body wrapped at 72.
+- **Subject**: at most 72 characters. Body: one sentence per line, never hard-wrapped at a column.
 - **PR body file**: `.devline/pr-body.md`; screenshots in `.devline/pr-assets/`.
 - **Never** force push on your own initiative, never run `gh pr merge`, never push to a protected branch without an explicit yes.
 
@@ -66,11 +66,10 @@ Example shape:
 ```
 fix(parser): keep quoted commas inside one field
 
-CSV rows with a quoted value such as "Smith, Jane" were split into two
-columns, so imports silently shifted every later field.
+CSV rows with a quoted value such as "Smith, Jane" were split into two columns, so imports silently shifted every later field.
 
-The tokenizer now tracks quote state and only treats a comma as a
-separator outside quotes. Escaped quotes ("") inside a field still work.
+The tokenizer now tracks quote state and only treats a comma as a separator outside quotes.
+Escaped quotes ("") inside a field still work.
 ```
 
 Pass the message with a heredoc (`git commit -F - <<'EOF'`) or a `-F` file so line breaks survive.
