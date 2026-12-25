@@ -17,7 +17,7 @@ The devline config files override any value here; lookup and precedence: `${CLAU
 - **Protected branches** (`protected_branches`): main, master, develop, release, production, staging.
 - **Branch names**: `branch_format` `{kind}/{title}`; `branch_kinds` feat, fix, refactor, docs, chore, test, ci.
 - **Granularity**: one commit per logical change.
-- **Subject**: at most 72 characters. Body: one sentence per line, never hard-wrapped at a column.
+- **Subject**: at most 100 characters, more only for a very large commit that spans many areas. Body: one sentence per line, never hard-wrapped at a column.
 - **PR body file**: `.devline/pr-body.md`; screenshots in `.devline/pr-assets/`.
 - **Never** force push on your own initiative, never run `gh pr merge`, never push to a protected branch without an explicit yes.
 
@@ -51,25 +51,30 @@ Resolve `protected_branches`, `branch_format` and `branch_kinds` from the config
 
 **Subject:** `type(scope)!: summary`. Imperative mood, lowercase after the colon, no trailing period, within the Defaults length. Scope is optional; use it when the change sits in one clear area.
 
-Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `ci`, `perf`, `build`, `style`. Add `!` and a `BREAKING CHANGE:` footer when behaviour users rely on changes.
+The summary is short: what changed for the user, plus the reason if it fits. Someone who has never seen the source code and knows little programming should understand what the commit did. Name the visible effect or the problem that is gone, and leave out internal function and class names.
 
-**Body** (omit it for trivial changes such as a typo):
+- Good: `fix(deps): don't report gst-plugin-va as missing when the GPU driver can't encode video`
+- Good: `fix(tests): wait until a frozen window has stopped, so checks pass on slow machines`
+- Bad: `fix(deps): say why the GPU can't encode video, instead of calling an installed package missing` (gives the code a voice)
+- Bad: `fix(deps): handle missing encoder` (too cryptic)
 
-- First, why the change was needed: the bug, the limitation, the request.
-- Then what it does, at a level the code does not show: the approach, the trade-off, what now behaves differently.
+Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `ci`, `perf`, `build`, `style`. When behaviour users rely on changes, add `!` after the scope and explain the break in a `BREAKING CHANGE:` footer: what stops working and what to do about it.
+
+**Body:** most commits have none. Add one only for something important that the subject can't hold: a consequence the reader must know about, a trade-off, a cause that isn't obvious.
+
+- Keep it to a few plain sentences, understandable without the code.
+- Don't repeat the subject.
 - Never list files, restate the diff line by line, or narrate ("This commit...", "This PR...").
 
 Message text and the PR body follow the `writing` skill. Skip preambles; evidence (before/after, test output) beats adjectives.
 
-Example shape:
+Example of a commit that needs a body:
 
 ```
-fix(parser): keep quoted commas inside one field
+fix(import): keep names with a comma in one column
 
-CSV rows with a quoted value such as "Smith, Jane" were split into two columns, so imports silently shifted every later field.
-
-The tokenizer now tracks quote state and only treats a comma as a separator outside quotes.
-Escaped quotes ("") inside a field still work.
+Files imported with an earlier version can have values in the wrong columns.
+Import them again to correct the data.
 ```
 
 Pass the message with a heredoc (`git commit -F - <<'EOF'`) or a `-F` file so line breaks survive.

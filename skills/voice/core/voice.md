@@ -22,6 +22,7 @@ Before the first sentence of anything longer than a few lines:
 - Negative parallelism ("not X, but Y", "It's not X. It's Y.") and staged reveals ("The result? A Y."). Say Y.
 - Inflated words: crucial, pivotal, robust, leverage, showcase, underscore, foster, enhance, realm, landscape, "serves as" for "is"; magic adverbs (quietly, deeply, fundamentally).
 - Claude's habits: "honest(ly)", "the real X is Y", "full stop", "the trap is", "This matters because"; "-ing" tails that add significance ("highlighting its importance").
+- Giving code, a message or a change a voice ("say why it failed", "tells the user what to do"). Write what is shown, fixed or different: "show the right error", "don't report X as missing".
 - Triplets by reflex, the same opening on consecutive sentences, a paragraph that ends by restating itself.
 - Markdown where it won't render, headings and bullets in short text, emoji. Chat in a deliverable: "Here's a draft:", notes about the text, offers to continue.
 
